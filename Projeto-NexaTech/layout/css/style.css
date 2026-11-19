@@ -1,0 +1,101 @@
+:root {
+    --cor-fundo: #ffffff;
+    --cor-alt: #eef3f7;
+    --cor-texto: #1c2733;
+    --cor-primaria: #0f3d5e;
+    --cor-destaque: #1f9d8b;
+    --raio: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    line-height: 1.6;
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, label:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.container-estreito { width: min(720px, 92%); }
+
+/* Topo e menu */
+.topo {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: 0 4%;
+    min-height: 60px;
+    background: var(--cor-primaria);
+}
+.logo { color: #fff; font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.menu ul { display: flex; gap: 1.4rem; list-style: none; }
+.menu a { color: #fff; text-decoration: none; font-size: .95rem; }
+.menu a:hover { color: #9fe3d9; }
+
+.menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.menu-btn { display: none; color: #fff; cursor: pointer; padding: .4rem .8rem; border: 1px solid #fff; border-radius: var(--raio); }
+
+/* Hero */
+.hero { background: var(--cor-primaria); color: #fff; padding: 5rem 0; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 18ch; line-height: 1.2; }
+.hero p { margin: 1rem 0 1.8rem; max-width: 55ch; }
+
+/* Seções */
+.secao { padding: 4rem 0; }
+.secao-alt { background: var(--cor-alt); }
+.secao h2 { font-size: 1.9rem; margin-bottom: .5rem; color: var(--cor-primaria); }
+.secao h3 { margin-bottom: .4rem; }
+.intro { margin-bottom: 2rem; max-width: 60ch; }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+.item { background: #fff; border-left: 4px solid var(--cor-destaque); padding: 1.2rem; border-radius: var(--raio); }
+
+/* FAQ */
+details { border-bottom: 1px solid #cfd8e0; padding: 1rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: .6rem; }
+
+/* Tecnologias */
+.lista-tecnologias { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin-bottom: 2rem; }
+.lista-tecnologias li { background: #fff; border: 1px solid #cfd8e0; padding: .4rem 1rem; border-radius: 999px; }
+.lista-simples { padding-left: 1.2rem; }
+
+/* Quem somos */
+#quem-somos p { margin-bottom: 1rem; }
+
+/* Formulário */
+.formulario { display: grid; gap: .5rem; }
+.formulario label { font-weight: 600; margin-top: .5rem; }
+.formulario input, .formulario textarea {
+    width: 100%; padding: .7rem; font: inherit;
+    border: 1px solid #b8c4cf; border-radius: var(--raio);
+}
+
+/* Botão */
+.botao {
+    display: inline-block; cursor: pointer; border: 0;
+    background: var(--cor-destaque); color: #fff;
+    padding: .8rem 1.6rem; border-radius: var(--raio);
+    font: inherit; font-weight: 600; text-decoration: none;
+}
+.botao:hover { background: #178071; }
+.formulario .botao { margin-top: 1rem; justify-self: start; }
+
+/* Rodapé */
+.rodape { background: var(--cor-primaria); color: #fff; padding: 2rem 0; text-align: center; font-size: .9rem; }
+
+/* Celular */
+@media (max-width: 760px) {
+    .menu-btn { display: inline-block; }
+    .menu { display: none; width: 100%; padding-bottom: 1rem; }
+    .menu ul { flex-direction: column; gap: .8rem; }
+    .menu-toggle:checked ~ .menu { display: block; }
+}
