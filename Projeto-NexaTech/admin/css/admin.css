@@ -1,0 +1,154 @@
+:root {
+    --cor-primaria: #0f3d5e;
+    --cor-destaque: #1f9d8b;
+    --cor-fundo: #eef3f7;
+    --cor-texto: #1c2733;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* Login */
+.pagina-login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--cor-primaria);
+}
+
+.caixa-login {
+    width: min(380px, 100%);
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.caixa-login h1 {
+    color: var(--cor-primaria);
+}
+
+.caixa-login>p {
+    margin-bottom: 1.2rem;
+}
+
+.caixa-login form {
+    display: grid;
+    gap: .5rem;
+}
+
+.caixa-login label {
+    font-weight: 600;
+    margin-top: .4rem;
+}
+
+.caixa-login input {
+    width: 100%;
+    padding: .7rem;
+    font: inherit;
+    border: 1px solid #b8c4cf;
+    border-radius: 6px;
+}
+
+.caixa-login button {
+    margin-top: 1rem;
+    padding: .8rem;
+    border: 0;
+    cursor: pointer;
+    background: var(--cor-destaque);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.caixa-login button:hover {
+    background: #178071;
+}
+
+.voltar {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--cor-primaria);
+}
+
+.erro {
+    background: #fde8e8;
+    color: #9b1c1c;
+    padding: .6rem .8rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* Painel */
+.topo-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cor-primaria);
+    color: #fff;
+    padding: 1rem 4%;
+}
+
+.topo-admin a {
+    color: #fff;
+}
+
+.conteudo-admin {
+    width: min(900px, 92%);
+    margin: 2rem auto;
+}
+
+.conteudo-admin h1 {
+    margin-bottom: 1.2rem;
+    color: var(--cor-primaria);
+}
+
+#botao-sair {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#sair-admin {
+    text-decoration: none;
+}
+
+#botao-sair:hover {
+    background-color: rgb(217, 14, 14);
+    transition: .2s;
+}
+
+.cartao {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--cor-destaque);
+}
+
+.cartao h2 {
+    margin-bottom: .6rem;
+    font-size: 1.2rem;
+}
