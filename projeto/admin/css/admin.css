@@ -1,0 +1,112 @@
+:root {
+    --cor-primaria: #0f3d5e;
+    --cor-destaque: #1f9d8b;
+    --cor-fundo: #eef3f7;
+    --cor-texto: #1c2733;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* Login */
+.pagina-login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: var(--cor-primaria); }
+
+.caixa-login {
+    width: min(380px, 100%);
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+}
+.caixa-login h1 { color: var(--cor-primaria); }
+.caixa-login > p { margin-bottom: 1.2rem; }
+
+.caixa-login form { display: grid; gap: .5rem; }
+.caixa-login label { font-weight: 600; margin-top: .4rem; }
+.caixa-login input {
+    width: 100%; padding: .7rem; font: inherit;
+    border: 1px solid #b8c4cf; border-radius: 6px;
+}
+.caixa-login button {
+    margin-top: 1rem; padding: .8rem; border: 0; cursor: pointer;
+    background: var(--cor-destaque); color: #fff;
+    font: inherit; font-weight: 600; border-radius: 6px;
+}
+.caixa-login button:hover { background: #178071; }
+.voltar { display: block; margin-top: 1rem; text-align: center; color: var(--cor-primaria); }
+
+.erro { background: #fde8e8; color: #9b1c1c; padding: .6rem .8rem; border-radius: 6px; margin-bottom: 1rem; }
+
+/* Painel */
+.topo-admin {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--cor-primaria); color: #fff; padding: 1rem 4%;
+}
+.topo-admin a { color: #fff; }
+
+.conteudo-admin { width: min(900px, 92%); margin: 2rem auto; }
+.conteudo-admin h1 { margin-bottom: 1.2rem; color: var(--cor-primaria); }
+
+.cartao { background: #fff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--cor-destaque); }
+.cartao h2 { margin-bottom: .6rem; font-size: 1.2rem; }
+
+/* ---------- Etapa 3: CRUD de usuários ---------- */
+.topo-admin nav { display: flex; gap: 1.2rem; }
+
+.aviso { background: #e3f6f2; color: #14594e; padding: .6rem .8rem; border-radius: 6px; margin-bottom: 1rem; }
+
+.botao-admin, .botao-perigo {
+    display: inline-block; cursor: pointer; border: 0; text-decoration: none;
+    padding: .5rem 1rem; border-radius: 6px; font: inherit; font-weight: 600; color: #fff;
+}
+.botao-admin { background: var(--cor-destaque); }
+.botao-admin:hover { background: #178071; }
+.botao-perigo { background: #b42318; }
+.botao-perigo:hover { background: #8f1c13; }
+.botao-admin:focus-visible, .botao-perigo:focus-visible { outline: 3px solid var(--cor-primaria); outline-offset: 2px; }
+
+.tabela { width: 100%; margin-top: 1rem; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+.tabela th, .tabela td { padding: .8rem; text-align: left; border-bottom: 1px solid #dde5ec; vertical-align: middle; }
+.tabela th { background: var(--cor-primaria); color: #fff; }
+
+.acoes { display: flex; gap: .5rem; align-items: center; }
+.acoes form { margin: 0; }
+
+.foto-tabela { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block; }
+.foto-perfil { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin: .5rem 0; }
+.sem-foto { font-size: .85rem; color: #5b6b7a; }
+
+.formulario-admin { display: grid; gap: .5rem; background: #fff; padding: 1.5rem; border-radius: 8px; max-width: 520px; }
+.formulario-admin label { font-weight: 600; margin-top: .4rem; }
+.formulario-admin input[type="text"],
+.formulario-admin input[type="email"],
+.formulario-admin input[type="password"],
+.formulario-admin input[type="file"] { width: 100%; padding: .6rem; font: inherit; border: 1px solid #b8c4cf; border-radius: 6px; background: #fff; }
+.formulario-admin .opcao { font-weight: 400; }
+.formulario-admin input:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+.acoes-form { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
+
+@media (max-width: 640px) {
+    .tabela { display: block; overflow-x: auto; }
+}
+
+/* ---------- Etapa 4 ---------- */
+.topo-admin { flex-wrap: wrap; gap: .5rem 1rem; }
+.topo-admin nav { flex-wrap: wrap; }
+.formulario-admin textarea {
+    width: 100%; padding: .6rem; font: inherit;
+    border: 1px solid #b8c4cf; border-radius: 6px; resize: vertical;
+}
+.formulario-admin textarea:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+.texto-mensagem { max-width: 360px; overflow-wrap: anywhere; }
+.conteudo-admin .tabela { margin-top: 1.5rem; }
